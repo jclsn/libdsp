@@ -1,6 +1,9 @@
+JULIA_DIR := $(shell julia -e 'print(joinpath(Sys.BINDIR, ".."))')
+JULIA_FLAGS=-I$(JULIA_DIR)/include/julia -L$(JULIA_DIR)/lib -Wl,-rpath,$(JULIA_DIR)/lib -ljulia
+
 IDIR =./include
 CC=gcc
-CFLAGS=-I$(IDIR)-ffast-math -lm
+CFLAGS=-I$(IDIR)-ffast-math -lm $(JULIA_FLAGS)
 
 ODIR=./
 
