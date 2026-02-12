@@ -34,7 +34,7 @@ struct filter {
  * N: number of taps (odd), fc: cutoff in Hz, fs: sampling rate, h: impulse response
  */
 
-struct impulse_response *fir_lowpass(const size_t N, const double fc, const double fs,
+struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const double fs,
 				     const window_t window);
 
 /*
@@ -42,7 +42,7 @@ struct impulse_response *fir_lowpass(const size_t N, const double fc, const doub
  * N: number of taps (odd), fc: cutoff in Hz, fs: sampling rate, h: output array
  */
 
-struct impulse_response *fir_highpass(const size_t N, const double fc, const double fs,
+struct impulse_response *fir_sinc_hp(const size_t N, const double fc, const double fs,
 				      const window_t window);
 
 void impulse_response_destroy(struct impulse_response *h);

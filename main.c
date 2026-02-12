@@ -17,7 +17,7 @@ JULIA_DEFINE_FAST_TLS // required by Julia C API
 {
 	jl_init();
 
-	struct impulse_response *h = fir_highpass(N, CUTOFF, FS, HANNING);
+	struct impulse_response *h = fir_sinc_hp(N, CUTOFF, FS, HANNING);
 	struct filter *f = filter_init(h);
 
 	double signal[LENGTH];

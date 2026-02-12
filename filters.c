@@ -12,7 +12,7 @@
  * N: number of taps (odd), fc: cutoff in Hz, fs: sampling rate, h: impulse response
  */
 
-struct impulse_response *fir_lowpass(const size_t N, const double fc, const double fs,
+struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const double fs,
 				     const window_t window)
 {
 	if (!N || !fc || !fs || window > 3) {
@@ -90,7 +90,7 @@ error:
  * N: number of taps (odd), fc: cutoff in Hz, fs: sampling rate, h: output array
  */
 
-struct impulse_response *fir_highpass(const size_t N, const double fc, const double fs,
+struct impulse_response *fir_sinc_hp(const size_t N, const double fc, const double fs,
 				      const window_t window)
 {
 	if (!N || !fc || !fs || window > 3) {
@@ -101,7 +101,7 @@ struct impulse_response *fir_highpass(const size_t N, const double fc, const dou
 
 	unsigned int m = (N - 1) / 2; /* Center */
 
-	struct impulse_response *h = fir_lowpass(N, fc, fs, window); /* Start with lowpass */
+	struct impulse_response *h = fir_sinc_lp(N, fc, fs, window); /* Start with lowpass */
 
 	for (size_t n = 0; n < N; n++)
 		h->b[n] = -h->b[n];
