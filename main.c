@@ -4,10 +4,7 @@
 #include "filters.h"
 #include "tests.h"
 
-#define N 127
-#define CUTOFF 100.0
 #define FS 44100.0
-
 #define FREQ 2500.0
 #define LENGTH 1024
 
@@ -17,17 +14,27 @@ int main(void)
 	double filtered[LENGTH];
 	double n[LENGTH];
 
-	struct impulse_response *h = fir_sinc_hp(N, CUTOFF, FS, HANNING);
-	if (!h)
+	struct impulse_response *h_hp = fir_sinc_hp(51, 100, FS, HANNING);
+	if (!h_hp)
 		return 1;
 
-	struct filter *f = filter_init(h);
-	if (!f)
+
+	struct filter *f_hp = filter_init(h_hp);
+	if (!f_hp)
+		return 1;
+
+	struct impulse_response *h_lp = fir_sinc_lp(51, 15000, FS, HANNING);
+	if (!h_lp)
+		return 1;
+
+	struct filter *f_lp = filter_init(h_lp);
+	if (!f_lp)
 		return 1;
 
 	for (int i = 0; i < LENGTH; i++) {
 		signal[i] = sin(2.0 * M_PI * FREQ * i / FS);
-		filtered[i] = filter(f, signal[i]);
+		filtered[i] = filter(f_hp, signal[i]);
+		filtered[i] = filter(f_lp, filtered[i]);
 		n[i] = i / FS;
 	}
 
@@ -95,7 +102,8 @@ int main(void)
 
 	jl_atexit_hook(0);
 
-	filter_destroy(f);
+	filter_destroy(f_hp);
+	filter_destroy(f_lp);
 
 	return 0;
 }
