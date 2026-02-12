@@ -9,7 +9,7 @@ ODIR=./
 
 LIBS=
 
-_OBJ = main.o filters.o ringbuffer.o
+_OBJ = main.o filters.o ringbuffer/ringbuffer.o
 OBJ = $(patsubst %,$(ODIR)/%,$(_OBJ))
 
 $(ODIR)/%.o: %.c

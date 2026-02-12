@@ -1,5 +1,4 @@
 #include "filters.h"
-#include "ringbuffer.h"
 
 #include <errno.h>
 #include <limits.h>
