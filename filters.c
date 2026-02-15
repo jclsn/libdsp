@@ -184,10 +184,10 @@ void filter_destroy(struct filter *f)
 		return;
 
 	if (f->y)
-		rb_destroy(f->x);
+		rb_free(f->x);
 
 	if (f->y)
-		rb_destroy(f->y);
+		rb_free(f->y);
 
 	if (f->h)
 		impulse_response_destroy(f->h);

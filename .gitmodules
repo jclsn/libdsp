@@ -1,3 +1,9 @@
 [submodule "ringbuffer"]
 	path = ringbuffer
 	url = https://github.com/jclsn/ringbuffer.git
+[submodule "include/third_party/ringbuffer"]
+	path = include/third_party/ringbuffer
+	url = https://github.com/jclsn/ringbuffer.git
+[submodule "libs/ringbuffer"]
+	path = libs/ringbuffer
+	url = https://github.com/jclsn/ringbuffer.git
