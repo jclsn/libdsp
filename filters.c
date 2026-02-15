@@ -132,7 +132,6 @@ void impulse_response_destroy(struct impulse_response *h)
 	}
 
 	free(h);
-	h = NULL;
 }
 
 struct filter *filter_init(struct impulse_response *h)
@@ -194,7 +193,6 @@ void filter_destroy(struct filter *f)
 		impulse_response_destroy(f->h);
 
 	free(f);
-	f = NULL;
 }
 
 static inline double filter_generic(const struct filter *f, double x)
