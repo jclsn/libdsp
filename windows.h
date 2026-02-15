@@ -2,33 +2,41 @@
 
 #define WINDOWS_H
 
-#include <bessel-library/core/cyl_i.h>
-#include <math.h>
 #include <stddef.h>
 
-inline double hanning(size_t n, size_t N)
-{
-	return 0.5 - 0.5 * cos(2.0 * M_PI * n / (N - 1));
-}
+struct window {
+	double *w;
+	size_t N;
+};
 
-inline double hamming(size_t n, size_t N)
-{
-	return 0.54 - 0.46 * cos(2.0 * M_PI * n / (N - 1));
-}
+/*
+ * Computes a von Hann window over a given set of samples
+ */
 
-inline double blackman(size_t n, size_t N)
-{
-	return 0.42 - 0.5 * cos(2.0 * M_PI * n / (N - 1)) + 0.08 * cos(4.0 * M_PI * n / (N - 1));
-}
+struct window *hanning(size_t N);
 
-inline double kaiser(size_t n, size_t N, double beta)
-{
-	double alpha = (N - 1) / 2.0;
-	double t = (n - alpha) / alpha; // normalized to [-1, 1]
+/*
+ * Computes a Hamming window over a given set of samples
+ */
 
-	double arg = beta * sqrt(1.0 - t * t);
+struct window *hamming(size_t N);
 
-	return cyl_i(0.0, arg) / cyl_i(0.0, beta);
-}
+/*
+ * Computes a Blackman window over a given set of samples
+ */
+
+struct window *blackman(size_t N);
+
+/*
+ * Computes a Kaiser window over a given set of samples
+ */
+
+struct window *kaiser(size_t N, double alpha);
+
+/*
+ * Frees the window struct
+ */
+
+void window_free(struct window *w);
 
 #endif /* end of include guard WINDOWS_H */

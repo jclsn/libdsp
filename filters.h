@@ -2,17 +2,16 @@
 
 #define FILTERS_H
 
-#include <stddef.h>
-#include <stdint.h>
+#include "windows.h"
 
 #include <ringbuffer.h>
+#include <stddef.h>
+#include <stdint.h>
 
 #define UNWINDOWED 0x0
 #define HANNING 0x1
 #define HAMMING 0x2
 #define BLACKMAN 0x3
-
-typedef unsigned short window_t;
 
 struct impulse_response {
 	size_t order; /* Filter order */
@@ -35,7 +34,7 @@ struct filter {
  */
 
 struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const double fs,
-				     const window_t window);
+				     struct window *window);
 
 /*
  * Generate a FIR highpass filter using windowed sinc
@@ -43,7 +42,7 @@ struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const doub
  */
 
 struct impulse_response *fir_sinc_hp(const size_t N, const double fc, const double fs,
-				     const window_t window);
+				     struct window *window);
 
 void impulse_response_destroy(struct impulse_response *h);
 

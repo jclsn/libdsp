@@ -12,9 +12,9 @@
  */
 
 struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const double fs,
-				     const window_t window)
+				     struct window *w)
 {
-	if (!N || !fc || !fs || window > 3) {
+	if (!N || !fc || !fs) {
 		errno = EINVAL;
 		perror(__func__);
 		return NULL;
@@ -28,7 +28,6 @@ struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const doub
 
 	unsigned int m = (N - 1) / 2; /* Center */
 	double sum = 0.0;
-	double w = 1.0; /* Window (no window) */
 
 	/* Allocate the impulse response */
 
@@ -58,16 +57,11 @@ struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const doub
 		else
 			h->b[n] = sin(2.0 * M_PI * fc * k / fs) / (M_PI * k);
 
-		if (window == HANNING)
-			w = 0.5 - 0.5 * cos(2.0 * M_PI * n / (N - 1));
-		else if (window == HAMMING)
-			w = 0.54 - 0.46 * cos(2.0 * M_PI * n / (N - 1));
-		else if (window == BLACKMAN)
-			w = 0.42 - 0.5 * cos(2.0 * M_PI * n / (N - 1)) +
-			    0.08 * cos(4.0 * M_PI * n / (N - 1));
-
-		h->b[n] *= w;
+		if (w)
+			h->b[n] *= w->w[n];
 	}
+
+	window_free(w);
 
 	h->a[0] = 1.0;
 
@@ -93,12 +87,14 @@ error:
 /*
  * Generate a FIR highpass filter using windowed sinc
  * N: number of taps (odd), fc: cutoff in Hz, fs: sampling rate, h: output array
+ *
+ * The function takes ownership of the window pointer, consumes the window and frees the memory.
  */
 
 struct impulse_response *fir_sinc_hp(const size_t N, const double fc, const double fs,
-				     const window_t window)
+				     struct window *window)
 {
-	if (!N || !fc || !fs || window > 3) {
+	if (!N || !fc || !fs) {
 		errno = EINVAL;
 		perror(__func__);
 		return NULL;

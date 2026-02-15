@@ -1,3 +1,4 @@
+#include "windows.h"
 #include <math.h>
 #include <stdint.h>
 
@@ -13,7 +14,8 @@ int main(void)
 	double filtered[LENGTH];
 	double n[LENGTH];
 
-	struct impulse_response *h = fir_sinc_hp(51, 100, FS, HANNING);
+	size_t N = 51;
+	struct impulse_response *h = fir_sinc_hp(N, 100000, FS, hamming(N));
 	if (!h)
 		return 1;
 
