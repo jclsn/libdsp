@@ -183,14 +183,20 @@ void filter_destroy(struct filter *f)
 	if (!f)
 		return;
 
-	if (f->y)
+	if (f->x) {
 		rb_free(f->x);
+		f->x = NULL;
+	}
 
-	if (f->y)
+	if (f->y) {
 		rb_free(f->y);
+		f->y = NULL;
+	}
 
-	if (f->h)
+	if (f->h) {
 		impulse_response_destroy(f->h);
+		f->h = NULL;
+	}
 
 	free(f);
 }
