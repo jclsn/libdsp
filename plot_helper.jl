@@ -7,18 +7,19 @@ using DSP
 export makie_plot_signal
 export makie_plot_filter
 
-function makie_plot_signal(n, x, y, fs)
+function makie_plot_signal(x, y, fs)
     set_theme!(theme_black())
 
+    N = length(x)
+    n = 1:N
     t = n/fs
     n = n * fs
-    N = length(n)
 
     X = fft(x)
     Y = fft(y)
 
-    X_mags = real.(X)
-    Y_mags = real.(Y)
+    X_mags = abs.(X)
+    Y_mags = abs.(Y)
 
     fig = Figure()
     ga = fig[1, 1] = GridLayout()
@@ -56,11 +57,20 @@ function makie_plot_filter(b, a, fs; N=2048)
 
     f = fs * ω /2π
 
+    # Extract the amplitude response
     mag = abs.(H)
     mag_norm = mag ./ maximum(mag)
     mag_db = 20 .* log10.(mag_norm .+ 1e-12)
 
+    # Extract the unwrapped phase response
     phase = atan.(imag.(H), real.(H)) .* 180 / π
+
+    # Find the relevant cutoff regions
+    idx_p = findfirst(>(-3.0), mag_db)
+    f_p = f[idx_p]
+
+    idx_s = findlast(<(-6.0), mag_db)
+    f_s = f[idx_s]
 
     # Create figure with proper layout
     fig = Figure()
@@ -70,13 +80,16 @@ function makie_plot_filter(b, a, fs; N=2048)
     ax1 = Axis(ga[1,1], xtickformat = "{:d} Hz", ytickformat = "{:d} dB")
     ylims!(ax1, -150, 0)
     lines!(ax1, f, mag_db, label = "Amplitude response")
+    hlines!(ax1, [-6], linestyle = :dash, linewidth = 2)
+    hlines!(ax1, [-3], linestyle = :dash, linewidth = 2)
+    vlines!(ax1, [f_s], linestyle = :dash)
+    vlines!(ax1, [f_p], linestyle = :dash)
     display(fig)
 
     ax2 = Axis(ga[1,2], xtickformat = "{:d} Hz", ytickformat = "{:d} °")
     ylims!(ax2, -180, 180)
     lines!(ax2, f, phase, label = "Phase response")
     display(fig)
-
 
     println("Press enter to continue")
     readline()

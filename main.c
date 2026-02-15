@@ -10,23 +10,17 @@
 
 int main(void)
 {
-	double signal[LENGTH];
-	double filtered[LENGTH];
-	double n[LENGTH];
+	double x[LENGTH];
+	double y[LENGTH];
 
 	size_t N = 51;
-	struct impulse_response *h = fir_sinc_hp(N, 100000, FS, hamming(N));
-	if (!h)
-		return 1;
-
-	struct filter *f = filter_init(h);
+	struct filter *f = filter_init(fir_sinc_hp(N, 10000, FS, hamming(N)));
 	if (!f)
 		return 1;
 
 	for (int i = 0; i < LENGTH; i++) {
-		signal[i] = sin(2.0 * M_PI * FREQ * i / FS);
-		filtered[i] = filter(f, signal[i]);
-		n[i] = i;
+		x[i] = sin(2.0 * M_PI * FREQ * i / FS);
+		y[i] = filter(f, x[i]);
 	}
 
 	filter_destroy(f);
