@@ -2,9 +2,9 @@
 
 #define TESTS_H
 
-#include <julia.h>
+#include "../filters.h"
 
-JULIA_DEFINE_FAST_TLS // required by Julia C API
+int plot_filter(void);
 
 #endif /* end of include guard TESTS_H */
 

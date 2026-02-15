@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <ringbuffer/ringbuffer.h>
+#include <ringbuffer.h>
 
 #define UNWINDOWED 0x0
 #define HANNING 0x1

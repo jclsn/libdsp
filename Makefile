@@ -8,8 +8,6 @@ IDIR = ./include ./libs
 
 CC = gcc
 
-TEST_FLAGS = $(CFLAGS) $(JULIA_FLAGS)
-
 ODIR = ./
 
 LIBS = ./libs
@@ -22,19 +20,25 @@ OBJ = $(patsubst %,$(ODIR)%,$(_OBJ))
 
 CFLAGS = $(addprefix -I,$(IDIR)) $(addprefix -L,$(LIBS))
 CFLAGS += -ffast-math -lm
-CFLAGS += $(JULIA_FLAGS)
+
+_TEST_OBJ = tests/main.o tests/tests.o filters.o
+_TEST_OBJ += $(LIBS_OBJ)
+TEST_OBJ = $(patsubst %,$(ODIR)%,$(_TEST_OBJ))
 
 $(ODIR)/%.o: %.c
-	$(CC) -c -o $@ $< $(CFLAGS)
+	$(CC) -c -o $@ $< $(CFLAGS) $(JULIA_FLAGS)
 
 main: $(OBJ)
 	$(CC) -o $@ $^ $(CFLAGS)
 
-print:
-	echo $(CC) -o $@ $^ $(CFLAGS) $(LIBS)
-	echo $(IDIR)
+tests: $(TEST_OBJ)
+	$(CC) -o run_tests $^ $(CFLAGS) $(JULIA_FLAGS)
 
+print:
+	echo $(JULIA_FLAGS)
 .PHONY: clean
 
 clean:
 	rm -f $(ODIR)/*.o
+	rm -f main
+	rm -f run_tests
