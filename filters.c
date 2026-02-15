@@ -40,10 +40,12 @@ struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const doub
 	if (!h->b)
 		goto error_b;
 
-	h->a = NULL; /* No feedback coefficients needed for FIR filters */
+	h->a = calloc(1, sizeof(double));
+	if (!h->a)
+		goto error_a;
 
 	h->Nb = N;
-	h->Na = 0;
+	h->Na = 1;
 	h->order = h->Nb - 1; /* The filter order is N-taps - 1 */
 
 	/* Construct the input coefficients */
@@ -67,6 +69,8 @@ struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const doub
 		h->b[n] *= w;
 	}
 
+	h->a[0] = 1.0;
+
 	/* Normalize to make DC gain = 1.0 */
 
 	for (size_t n = 0; n < h->Nb; n++)
@@ -76,6 +80,8 @@ struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const doub
 
 	return h;
 
+error_a:
+	free(h->b);
 error_b:
 	free(h);
 error:
