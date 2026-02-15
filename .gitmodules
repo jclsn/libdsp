@@ -1,6 +1,9 @@
 [submodule "ringbuffer"]
 	path = ringbuffer
 	url = https://github.com/jclsn/ringbuffer.git
-[submodule "libs/ringbuffer"]
-	path = libs/ringbuffer
+[submodule "lib/ringbuffer"]
+	path = lib/ringbuffer
 	url = https://github.com/jclsn/ringbuffer.git
+[submodule "lib/bessel-library"]
+	path = lib/bessel-library
+	url = https://github.com/jodesarro/bessel-library

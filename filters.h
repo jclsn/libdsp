@@ -43,7 +43,7 @@ struct impulse_response *fir_sinc_lp(const size_t N, const double fc, const doub
  */
 
 struct impulse_response *fir_sinc_hp(const size_t N, const double fc, const double fs,
-				      const window_t window);
+				     const window_t window);
 
 void impulse_response_destroy(struct impulse_response *h);
 
@@ -54,12 +54,11 @@ int16_t filter_i16(const struct filter *f, int16_t x);
 int32_t filter_i32(const struct filter *f, int32_t x);
 double filter_fp64(const struct filter *f, double x);
 
-#define filter(f, x) \
-    _Generic((x), \
-        int16_t: filter_i16, \
-        int32_t: filter_i32, \
-        float:  filter_fp64, \
-        double: filter_fp64 \
-    )(f, x)
+#define filter(f, x)                 \
+	_Generic((x),                \
+		int16_t: filter_i16, \
+		int32_t: filter_i32, \
+		float: filter_fp64,  \
+		double: filter_fp64)(f, x)
 
 #endif /* end of include guard FILTERS_H */

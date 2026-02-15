@@ -1,13 +1,13 @@
 #include "tests.h"
 
 #include <julia.h>
+#include <math.h>
 
 JULIA_DEFINE_FAST_TLS
 
 #define FS 44100.0
 #define FREQ 2500.0
 #define LENGTH 1024
-
 
 int plot_filter(void)
 {
@@ -28,7 +28,6 @@ int plot_filter(void)
 		filtered[i] = filter(f, signal[i]);
 		n[i] = i;
 	}
-
 
 	/* Load Julia API */
 
@@ -53,7 +52,6 @@ int plot_filter(void)
 		jl_printf(jl_stderr_stream(), "DSP is not installed\n");
 		return 1;
 	}
-
 
 	/* One dimensional Float64 array type */
 
@@ -106,9 +104,7 @@ int plot_filter(void)
 		return 1;
 	}
 
-	jl_value_t *args2[3] = { (jl_value_t *)j_b,
-				(jl_value_t *)j_a,
-				j_fs};
+	jl_value_t *args2[3] = { (jl_value_t *)j_b, (jl_value_t *)j_a, j_fs };
 
 	jl_value_t *result2 = jl_call(makie_plot_filter, args2, 3);
 	if (jl_exception_occurred()) {
@@ -121,5 +117,4 @@ int plot_filter(void)
 	filter_destroy(f);
 
 	return 0;
-
 }

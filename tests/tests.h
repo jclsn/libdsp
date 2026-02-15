@@ -7,4 +7,3 @@
 int plot_filter(void);
 
 #endif /* end of include guard TESTS_H */
-

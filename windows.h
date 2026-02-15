@@ -2,10 +2,9 @@
 
 #define WINDOWS_H
 
+#include <bessel-library/core/cyl_i.h>
 #include <math.h>
 #include <stddef.h>
-
-#include "bessel-library/include/bessel-library.h"
 
 inline double hanning(size_t n, size_t N)
 {
@@ -31,6 +30,5 @@ inline double kaiser(size_t n, size_t N, double beta)
 
 	return cyl_i(0.0, arg) / cyl_i(0.0, beta);
 }
-
 
 #endif /* end of include guard WINDOWS_H */

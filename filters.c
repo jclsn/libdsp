@@ -96,7 +96,7 @@ error:
  */
 
 struct impulse_response *fir_sinc_hp(const size_t N, const double fc, const double fs,
-				      const window_t window)
+				     const window_t window)
 {
 	if (!N || !fc || !fs || window > 3) {
 		errno = EINVAL;

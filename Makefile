@@ -4,25 +4,25 @@ JULIA_LIB = -L$(JULIA_DIR)/lib -Wl,-rpath,$(JULIA_DIR)/lib
 JULIA_INC = -I$(JULIA_DIR)/include/julia
 JULIA_FLAGS = -ljulia $(JULIA_LIB) $(JULIA_INC)
 
-IDIR = ./include ./libs
+LIB = ./lib ./lib/bessel-library/include
+IDIR = ./include $(LIB)
 
 CC = gcc
 
 ODIR = ./
 
-LIBS = ./libs
-LIBS_SRC := $(shell find $(LIBS) -name '*.c' ! -name 'main.c')
-LIBS_OBJ := $(patsubst %.c, %.o, $(LIBS_SRC))
+LIB_SRC := $(shell find $(LIB) -name '*.c' ! -name 'main.c')
+LIB_OBJ := $(patsubst %.c, %.o, $(LIB_SRC))
 
 _OBJ = main.o filters.o
-_OBJ += $(LIBS_OBJ)
+_OBJ += $(LIB_OBJ)
 OBJ = $(patsubst %,$(ODIR)%,$(_OBJ))
 
-CFLAGS = $(addprefix -I,$(IDIR)) $(addprefix -L,$(LIBS))
+CFLAGS = $(addprefix -I,$(IDIR)) $(addprefix -L,$(LIB))
 CFLAGS += -ffast-math -lm
 
 _TEST_OBJ = tests/main.o tests/tests.o filters.o
-_TEST_OBJ += $(LIBS_OBJ)
+_TEST_OBJ += $(LIB_OBJ)
 TEST_OBJ = $(patsubst %,$(ODIR)%,$(_TEST_OBJ))
 
 $(ODIR)/%.o: %.c
@@ -42,3 +42,4 @@ clean:
 	rm -f $(ODIR)/*.o
 	rm -f main
 	rm -f run_tests
+	rm -f $(LIB_OBJ)
