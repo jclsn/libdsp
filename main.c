@@ -1,8 +1,8 @@
+#include "filters.h"
 #include "windows.h"
+
 #include <math.h>
 #include <stdint.h>
-
-#include "filters.h"
 
 #define FS 44100.0
 #define FREQ 2500.0

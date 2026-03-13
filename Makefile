@@ -16,14 +16,17 @@ ODIR = ./
 LIB_SRC := $(shell find $(LIB) -name '*.c' ! -name 'main.c')
 LIB_OBJ := $(patsubst %.c, %.o, $(LIB_SRC))
 
-_OBJ = main.o filters.o windows.o
+SRC := $(shell find ./src -name '*.c')
+SRC_OBJ := $(patsubst %.c, %.o, $(SRC))
+
+_OBJ = main.o $(SRC_OBJ)
 _OBJ += $(LIB_OBJ)
 OBJ = $(patsubst %,$(ODIR)%,$(_OBJ))
 
-CFLAGS = $(addprefix -I,$(IDIR)) $(addprefix -L,$(LIB))
+CFLAGS = $(addprefix -I,$(IDIR)) $(addprefix -I,$(LIB))
 CFLAGS += -ffast-math -lm
 
-_TEST_OBJ = tests/main.o tests/tests.o filters.o windows.o
+_TEST_OBJ = tests/main.o tests/tests.o $(SRC_OBJ)
 _TEST_OBJ += $(LIB_OBJ)
 TEST_OBJ = $(patsubst %,$(ODIR)%,$(_TEST_OBJ))
 
@@ -45,3 +48,4 @@ clean:
 	rm -f main
 	rm -f run_tests
 	rm -f $(LIB_OBJ)
+	rm -f $(SRC_OBJ)

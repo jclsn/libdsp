@@ -77,7 +77,7 @@ function makie_plot_filter(b, a, fs; N=2048)
 
     ga = fig[1, 1] = GridLayout()
 
-    ax1 = Axis(ga[1,1], xtickformat = "{:d} Hz", ytickformat = "{:d} dB")
+    ax1 = Axis(ga[1,1], xtickformat = "{:d} Hz", ytickformat = "{:d} dB", title = "Amplitude response")
     ylims!(ax1, -150, 0)
     lines!(ax1, f, mag_db, label = "Amplitude response")
     hlines!(ax1, [-6], linestyle = :dash, linewidth = 2)
@@ -86,7 +86,7 @@ function makie_plot_filter(b, a, fs; N=2048)
     vlines!(ax1, [f_p], linestyle = :dash)
     display(fig)
 
-    ax2 = Axis(ga[1,2], xtickformat = "{:d} Hz", ytickformat = "{:d} °")
+    ax2 = Axis(ga[1,2], xtickformat = "{:d} Hz", ytickformat = "{:d} °", title = "Phase response")
     ylims!(ax2, -180, 180)
     lines!(ax2, f, phase, label = "Phase response")
     display(fig)
